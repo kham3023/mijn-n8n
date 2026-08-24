@@ -1,0 +1,1180 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ARTIFACT:BEGIN -->
+<title>De Vrijdagmiddag Automatiek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap">
+<style>
+/* ============================================================
+   De Vrijdagmiddag Automatiek — stijl
+   Emaille & chroom: petrolgroen bord, mosterdgele letters,
+   ketchuprood alarm, tegelwitte muur.
+   ============================================================ */
+
+:root{
+  color-scheme: light;
+  --bg:#EFF1EC;
+  --bg-alt:#E5E9E2;
+  --surface:#FFFFFF;
+  --surface-2:#F6F8F3;
+  --ink:#16211E;
+  --ink-2:#3F514C;
+  --muted:#586A64;
+  --line:#D4DAD3;
+  --line-strong:#B4BFB6;
+  --accent:#8F5C02;
+  --accent-bright:#E39B0C;
+  --accent-soft:#FBF0D6;
+  --hot:#B93520;
+  --hot-soft:#F8E3DE;
+  --ok:#2C7A57;
+  --panel:#0F3B3C;
+  --panel-2:#154A4B;
+  --panel-ink:#EAF3EF;
+  --panel-muted:#8FB2AC;
+  --panel-line:#2A6162;
+  --schaduw: 0 1px 0 rgba(22,33,30,.05), 0 10px 26px -20px rgba(15,59,60,.7);
+  --radius:6px;
+  --display:"Archivo","Archivo Expanded","Helvetica Neue",Arial,sans-serif;
+  --body:"Instrument Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"DM Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0A1D1E;
+    --bg-alt:#0E2728;
+    --surface:#10302F;
+    --surface-2:#143836;
+    --ink:#E8EFE9;
+    --ink-2:#BACBC4;
+    --muted:#92A8A1;
+    --line:#1E4342;
+    --line-strong:#2C5654;
+    --accent:#F3B63B;
+    --accent-bright:#F3B63B;
+    --accent-soft:#2C2716;
+    --hot:#E2694F;
+    --hot-soft:#3A211B;
+    --ok:#4CA97E;
+    --panel:#0D2B2C;
+    --panel-2:#123637;
+    --panel-ink:#EAF3EF;
+    --panel-muted:#8FB2AC;
+    --panel-line:#245150;
+    --schaduw: 0 1px 0 rgba(0,0,0,.25), 0 12px 30px -22px rgba(0,0,0,.9);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0A1D1E;
+  --bg-alt:#0E2728;
+  --surface:#10302F;
+  --surface-2:#143836;
+  --ink:#E8EFE9;
+  --ink-2:#BACBC4;
+  --muted:#92A8A1;
+  --line:#1E4342;
+  --line-strong:#2C5654;
+  --accent:#F3B63B;
+  --accent-bright:#F3B63B;
+  --accent-soft:#2C2716;
+  --hot:#E2694F;
+  --hot-soft:#3A211B;
+  --ok:#4CA97E;
+  --panel:#0D2B2C;
+  --panel-2:#123637;
+  --panel-ink:#EAF3EF;
+  --panel-muted:#8FB2AC;
+  --panel-line:#245150;
+  --schaduw: 0 1px 0 rgba(0,0,0,.25), 0 12px 30px -22px rgba(0,0,0,.9);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{margin:0;text-wrap:balance;font-family:var(--display);font-variation-settings:"wdth" 112;}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent-bright);outline-offset:2px;border-radius:3px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* ---------- Emaille kop ---------- */
+.kop{
+  background:var(--panel);
+  color:var(--panel-ink);
+  border-bottom:3px solid var(--accent);
+  background-image:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 2px, transparent 2px 7px);
+}
+.kop__in{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;padding:22px 20px}
+.merk{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.merk__naam{
+  font-family:var(--display);
+  font-variation-settings:"wdth" 122;
+  font-weight:900;
+  font-size:clamp(1.5rem,4.2vw,2.35rem);
+  letter-spacing:.01em;
+  line-height:1;
+  text-transform:uppercase;
+  color:var(--accent-bright);
+}
+.merk__sub{font-family:var(--mono);font-size:.8rem;color:var(--panel-muted);letter-spacing:.06em;text-transform:uppercase}
+.kop__acties{display:flex;gap:8px;flex-wrap:wrap}
+.knopje{
+  background:transparent;border:1px solid var(--panel-line);color:var(--panel-ink);
+  padding:8px 13px;border-radius:var(--radius);cursor:pointer;
+  font-size:.82rem;font-family:var(--mono);letter-spacing:.03em;
+  display:inline-flex;align-items:center;gap:7px;transition:background .15s,border-color .15s;
+}
+.knopje:hover{background:var(--panel-2);border-color:var(--accent)}
+.knopje[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#1E1400;font-weight:500}
+
+/* ---------- De klok ---------- */
+.klok{background:var(--panel-2);color:var(--panel-ink);padding:26px 0 30px;position:relative;overflow:hidden}
+.klok::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:6px;
+  background:repeating-linear-gradient(90deg,var(--accent) 0 26px,var(--panel-2) 26px 52px);
+  opacity:.5;
+}
+.klok__in{display:grid;gap:20px;grid-template-columns:1fr;align-items:center}
+@media(min-width:860px){.klok__in{grid-template-columns:1fr auto;gap:34px}}
+.klok__label{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-bright)}
+.klok__titel{font-size:clamp(1.35rem,3.4vw,2rem);font-weight:800;font-variation-settings:"wdth" 118;line-height:1.1;margin-top:6px}
+.klok__uitleg{color:var(--panel-muted);font-size:.94rem;margin-top:8px;max-width:46ch}
+.plaatjes{display:flex;gap:10px;flex-wrap:wrap}
+.plaat{
+  background:#08201F;border:1px solid var(--panel-line);border-radius:5px;
+  padding:10px 6px 8px;min-width:74px;text-align:center;position:relative;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+}
+.plaat::before{content:"";position:absolute;left:0;right:0;top:calc(50% - 4px);height:1px;background:rgba(0,0,0,.55)}
+.plaat__cijfer{
+  font-family:var(--mono);font-weight:500;font-size:clamp(1.6rem,5vw,2.3rem);
+  line-height:1;color:var(--accent-bright);font-variant-numeric:tabular-nums;display:block;
+}
+.plaat__naam{font-family:var(--mono);font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;color:var(--panel-muted);margin-top:7px;display:block}
+
+/* fasen */
+.klok[data-fase="besteld"]{background:#123F33}
+.klok[data-fase="borrel"]{background:#14402C}
+.klok[data-fase="borrel"] .plaat__cijfer,.klok[data-fase="besteld"] .plaat__cijfer{color:#8FE0B4}
+.klok[data-fase="borrel"] .klok__label,.klok[data-fase="besteld"] .klok__label{color:#8FE0B4}
+.klok.alarm{background:#A82D18}
+.klok.alarm .plaat{background:#5E1508;border-color:#8E2B18}
+.klok.alarm .plaat__cijfer,.klok.alarm .klok__label{color:#FFE9B0}
+.klok.alarm .klok__uitleg{color:#FFDCCF}
+@media(prefers-reduced-motion:no-preference){
+  .klok.alarm{animation:sirene .9s steps(1,end) infinite}
+  @keyframes sirene{50%{background:#6E1A0B}}
+}
+
+/* ---------- Layout ---------- */
+.hoofd{display:grid;gap:28px;grid-template-columns:1fr;padding-block:30px 40px;align-items:start}
+@media(min-width:1000px){.hoofd{grid-template-columns:minmax(0,1fr) 360px;gap:34px}}
+
+/* ---------- Zoek & filters ---------- */
+.balk{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.zoek{
+  flex:1 1 220px;min-width:min(200px,100%);background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:var(--radius);padding:11px 14px;color:var(--ink);font:inherit;font-size:.95rem;
+}
+.zoek::placeholder{color:var(--muted)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px}
+.chip{
+  background:var(--surface);border:1px solid var(--line);color:var(--ink-2);
+  padding:7px 13px;border-radius:100px;cursor:pointer;font-size:.83rem;transition:.15s;
+}
+.chip:hover{border-color:var(--accent);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+
+/* ---------- De muur met vakjes ---------- */
+.groep{margin-bottom:30px}
+.groep__kop{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;border-bottom:2px solid var(--line-strong);padding-bottom:8px}
+.groep__naam{font-size:1.05rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-variation-settings:"wdth" 108}
+.groep__note{font-size:.82rem;color:var(--muted);font-family:var(--mono)}
+.muur{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(178px,1fr))}
+.vakje{
+  position:relative;text-align:left;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:11px 12px 10px;cursor:pointer;display:flex;flex-direction:column;gap:4px;
+  box-shadow:var(--schaduw);transition:transform .13s ease,border-color .13s,box-shadow .13s;
+}
+.vakje::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:4px;border-radius:var(--radius) var(--radius) 0 0;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));
+  border-bottom:1px solid var(--line);
+}
+.vakje:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 10px 18px -14px rgba(15,59,60,.8)}
+.vakje:active{transform:translateY(0)}
+.vakje__nr{font-family:var(--mono);font-size:.68rem;color:var(--muted);letter-spacing:.08em}
+.vakje__naam{font-weight:600;font-size:.95rem;line-height:1.25}
+.vakje__onder{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.vakje__badges{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;min-width:0}
+.vakje__prijs{font-family:var(--mono);font-size:.9rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.merkje{
+  white-space:nowrap;font-size:.63rem;text-transform:uppercase;letter-spacing:.08em;padding:2px 6px;border-radius:3px;
+  background:var(--accent-soft);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);font-weight:600;
+}
+.merkje--pittig{background:var(--hot-soft);color:var(--hot);border-color:color-mix(in srgb,var(--hot) 35%,transparent)}
+.merkje--vega{background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.vakje__teller{
+  position:absolute;top:-8px;right:-8px;min-width:24px;height:24px;border-radius:100px;
+  background:var(--hot);color:#fff;font-family:var(--mono);font-size:.78rem;font-weight:500;
+  display:none;align-items:center;justify-content:center;padding:0 7px;border:2px solid var(--bg);
+}
+.vakje[data-aantal]:not([data-aantal="0"]) .vakje__teller{display:flex}
+.vakje[data-aantal]:not([data-aantal="0"]){border-color:var(--accent);background:var(--surface-2)}
+.leeg{color:var(--muted);font-style:italic;padding:20px 0}
+
+/* ---------- Kassabon ---------- */
+.bon{position:relative;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);box-shadow:var(--schaduw)}
+@media(min-width:1000px){.bon{position:sticky;top:18px}}
+.bon::after{
+  content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;
+  background:repeating-linear-gradient(-45deg,var(--surface) 0 9px,transparent 9px 18px);
+}
+.bon__kop{padding:16px 18px 12px;border-bottom:1px dashed var(--line-strong)}
+.bon__titel{font-family:var(--mono);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.veld{display:block;margin-top:10px}
+.veld__label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:4px}
+.invoer{
+  width:100%;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:4px;
+  padding:9px 11px;color:var(--ink);font:inherit;font-size:.93rem;
+}
+.bon__regels{padding:12px 18px;display:flex;flex-direction:column;gap:2px;max-height:44vh;overflow-y:auto}
+.regel{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:5px 0;font-size:.9rem}
+.regel + .regel{border-top:1px solid var(--line)}
+.stapel{display:flex;align-items:center;gap:2px}
+.stap{
+  width:24px;height:24px;border:1px solid var(--line-strong);background:var(--surface-2);
+  border-radius:4px;cursor:pointer;font-family:var(--mono);line-height:1;display:grid;place-items:center;color:var(--ink-2);
+}
+.stap:hover{border-color:var(--accent);color:var(--ink)}
+.regel__aantal{font-family:var(--mono);min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+.regel__naam{line-height:1.25}
+.regel__prijs{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.bon__totaal{display:flex;justify-content:space-between;align-items:baseline;padding:13px 18px;border-top:1px dashed var(--line-strong);font-family:var(--mono)}
+.bon__totaal b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.bon__voet{padding:0 18px 20px}
+.knop{
+  width:100%;background:var(--accent-bright);color:#241800;border:none;border-radius:var(--radius);
+  padding:13px 16px;font-family:var(--display);font-weight:800;font-size:.98rem;text-transform:uppercase;
+  letter-spacing:.05em;cursor:pointer;transition:filter .15s,transform .1s;font-variation-settings:"wdth" 112;
+}
+.knop:hover{filter:brightness(1.06)}
+.knop:active{transform:translateY(1px)}
+.knop:disabled{background:var(--line);color:var(--muted);cursor:not-allowed;filter:none}
+.knop--kalm{background:transparent;border:1px solid var(--line-strong);color:var(--ink-2);font-family:var(--body);
+  text-transform:none;letter-spacing:0;font-weight:600;font-size:.88rem;padding:10px 14px;width:auto}
+.knop--kalm:hover{border-color:var(--accent);color:var(--ink);background:var(--surface-2)}
+.hint{font-size:.79rem;color:var(--muted);margin-top:9px;line-height:1.45}
+.hint--waarschuwing{color:var(--hot)}
+
+/* ---------- Gedeelde lijst ---------- */
+.lijst{border-top:2px solid var(--line-strong);padding:34px 0 60px;background:var(--bg-alt)}
+.lijst__kop{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;margin-bottom:20px}
+.lijst__titel{font-size:1.35rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+.lijst__meta{font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+.kolommen{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.kolommen{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.mensen{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));align-content:start;min-width:0}
+.kaart{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px;box-shadow:var(--schaduw)}
+.kaart__kop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.kaart__naam{font-weight:700;font-size:.98rem}
+.kaart__prijs{font-family:var(--mono);font-size:.88rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.kaart ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px}
+.kaart li{font-size:.87rem;color:var(--ink-2);display:flex;gap:7px}
+.kaart li span{font-family:var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.kaart__note{font-size:.82rem;color:var(--muted);font-style:italic;margin-top:8px;border-top:1px solid var(--line);padding-top:7px}
+.kaart__weg{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.76rem;padding:0;text-decoration:underline;margin-top:9px}
+.kaart__weg:hover{color:var(--hot)}
+.briefje{background:var(--panel);color:var(--panel-ink);border:1px solid var(--panel-line);border-radius:var(--radius);padding:18px;align-self:start;min-width:0}
+.briefje__kop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.briefje h3{font-size:.8rem;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-bright);margin:0}
+.briefje pre{
+  font-family:var(--mono);font-size:.83rem;line-height:1.65;margin:0;white-space:pre-wrap;
+  color:var(--panel-ink);max-height:min(72vh,780px);overflow:auto;overflow-wrap:anywhere;
+  border-top:1px solid var(--panel-line);padding-top:12px;
+}
+.voet{padding-block:22px 40px;color:var(--muted);font-size:.82rem;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+.voet a{color:var(--ink-2)}
+
+/* ---------- Mobiele balk ---------- */
+.mobibalk{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;gap:12px;align-items:center;justify-content:space-between;
+  background:var(--panel);color:var(--panel-ink);padding:11px 16px;border-top:2px solid var(--accent);
+}
+.mobibalk span{font-family:var(--mono);font-size:.85rem}
+@media(max-width:999px){.mobibalk.aan{display:flex}body.heeft-balk{padding-bottom:64px}}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:26px;z-index:60;
+  background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:100px;font-size:.88rem;max-width:calc(100vw - 32px);text-align:center;
+  box-shadow:0 12px 30px -14px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+}
+.toast.aan{opacity:1;transform:translateX(-50%) translateY(-6px)}
+</style>
+</head>
+<body>
+
+<script id="borrel-state" type="application/json">{"versie":1,"bestellingen":[]}</script>
+
+<header class="kop">
+  <div class="wrap kop__in">
+    <div class="merk">
+      <span class="merk__naam">De Vrijdagmiddag Automatiek</span>
+      <span class="merk__sub">Friet &amp; snacks · borrel 17:00</span>
+    </div>
+    <div class="kop__acties">
+      <button class="knopje" id="alarmKnop" aria-pressed="false" title="Zet het geluid van het deadline-alarm aan">
+        <span aria-hidden="true">🔔</span> <span id="alarmTekst">Alarmgeluid uit</span>
+      </button>
+      <button class="knopje" id="testKnop" title="Hoor even hoe het alarm klinkt">Test alarm</button>
+    </div>
+  </div>
+</header>
+
+<section class="klok" id="klok" data-fase="aftellen" aria-live="polite">
+  <div class="wrap klok__in">
+    <div>
+      <p class="klok__label" id="klokLabel">Nog te bestellen tot</p>
+      <h1 class="klok__titel" id="klokTitel">vrijdag 14:00 uur</h1>
+      <p class="klok__uitleg" id="klokUitleg">Drie uur voor de borrel gaat het alarm af — dan wordt de hele lijst doorgebeld naar de snackbar.</p>
+    </div>
+    <div class="plaatjes" id="plaatjes" role="timer" aria-label="Tijd tot de bestel-deadline">
+      <div class="plaat"><span class="plaat__cijfer" id="cDagen">0</span><span class="plaat__naam">dagen</span></div>
+      <div class="plaat"><span class="plaat__cijfer" id="cUren">00</span><span class="plaat__naam">uren</span></div>
+      <div class="plaat"><span class="plaat__cijfer" id="cMin">00</span><span class="plaat__naam">min</span></div>
+      <div class="plaat"><span class="plaat__cijfer" id="cSec">00</span><span class="plaat__naam">sec</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap hoofd">
+  <div>
+    <div class="balk">
+      <input class="zoek" id="zoek" type="search" placeholder="Zoeken… (frikandel, kaassoufflé, cola)" aria-label="Zoek in de menukaart" autocomplete="off">
+      <span class="lijst__meta" id="menuTeller"></span>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter op categorie"></div>
+    <div id="muur"></div>
+  </div>
+
+  <aside class="bon" id="bon" aria-label="Jouw bestelling">
+    <div class="bon__kop">
+      <p class="bon__titel">Jouw bonnetje</p>
+      <label class="veld">
+        <span class="veld__label">Wie ben je?</span>
+        <input class="invoer" id="naam" type="text" placeholder="Bijv. Kes" autocomplete="name" maxlength="40">
+      </label>
+      <label class="veld">
+        <span class="veld__label">Opmerking voor de snackbar (optioneel)</span>
+        <input class="invoer" id="opmerking" type="text" placeholder="Bijv. frikandel zonder ui" maxlength="120">
+      </label>
+    </div>
+    <div class="bon__regels" id="bonRegels"></div>
+    <div class="bon__totaal"><span>Totaal</span><b id="bonTotaal">€ 0,00</b></div>
+    <div class="bon__voet">
+      <button class="knop" id="zetErop" disabled>Zet op de lijst</button>
+      <p class="hint" id="bonHint">Klik op een vakje om iets toe te voegen.</p>
+    </div>
+  </aside>
+</div>
+
+<section class="lijst">
+  <div class="wrap">
+    <div class="lijst__kop">
+      <h2 class="lijst__titel">De bestelling van vrijdag</h2>
+      <span class="lijst__meta" id="lijstMeta"></span>
+    </div>
+    <div class="kolommen">
+      <div class="mensen" id="mensen"></div>
+      <div class="briefje">
+        <div class="briefje__kop">
+          <h3>Briefje voor aan de telefoon</h3>
+          <button class="knopje" id="kopieer">Kopieer</button>
+        </div>
+        <pre id="doorbel">Nog niets besteld.</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap voet">
+  <span>Prijzen zijn richtprijzen — pas ze aan in de menukaart bovenin het script.</span>
+  <span id="modus"></span>
+</footer>
+
+<div class="mobibalk" id="mobibalk">
+  <span id="mobiTekst">0 stuks · € 0,00</span>
+  <button class="knopje" id="mobiKnop">Naar je bonnetje</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* Pristine kopie van het document, vastgelegd vóór er iets gerenderd wordt.
+   Alleen nodig in gedeelde modus om een nieuwe versie te publiceren. */
+const SCHOON_HTML = "<!doctype html>\n" + document.documentElement.outerHTML;
+
+/* ============================================================
+   1. DE MENUKAART — hier pas je snacks en prijzen aan.
+      Vorm: ["Naam", prijs, ["merkje", ...]]
+      Merkjes: "vega" · "pittig" · "delen"
+   ============================================================ */
+const MENUKAART = [
+  {
+    groep: "Friet",
+    note: "vers uit het vet",
+    items: [
+      ["Patat klein", 3.20],
+      ["Patat medium", 3.90],
+      ["Patat groot", 4.70],
+      ["Patat mega (om te delen)", 6.50, ["delen"]],
+      ["Patat speciaal", 4.50],
+      ["Patat oorlog", 4.75],
+      ["Patat joppie", 4.40],
+      ["Patat satésaus", 4.60],
+      ["Patat met stoofvlees", 6.50],
+      ["Zoete aardappelfriet", 4.90, ["vega"]],
+      ["Kapsalon klein", 7.50],
+      ["Kapsalon groot", 9.50, ["delen"]],
+    ],
+  },
+  {
+    groep: "Sauzen & extra's",
+    note: "een bakje erbij",
+    items: [
+      ["Mayonaise", 0.80, ["vega"]],
+      ["Fritessaus", 0.80, ["vega"]],
+      ["Curry", 0.80, ["vega"]],
+      ["Ketchup", 0.80, ["vega"]],
+      ["Joppiesaus", 1.00, ["vega"]],
+      ["Satésaus", 1.20],
+      ["Knoflooksaus", 1.00, ["vega"]],
+      ["Andalouse", 1.00, ["vega"]],
+      ["Samurai", 1.00, ["pittig", "vega"]],
+      ["Sambal", 0.80, ["pittig", "vega"]],
+      ["Cocktailsaus", 1.00, ["vega"]],
+      ["Ravigotte", 1.00, ["vega"]],
+      ["Rauwe uitjes", 0.60, ["vega"]],
+      ["Appelmoes", 1.50, ["vega"]],
+    ],
+  },
+  {
+    groep: "De klassiekers",
+    note: "recht uit de muur",
+    items: [
+      ["Frikandel", 2.60],
+      ["Frikandel speciaal", 3.40],
+      ["Frikandel XXL", 3.60],
+      ["Rundvleeskroket", 2.90],
+      ["Kalfsvleeskroket", 3.80],
+      ["Goulashkroket", 3.10],
+      ["Satékroket", 3.10],
+      ["Kaassoufflé", 2.50, ["vega"]],
+      ["Bamischijf", 2.80],
+      ["Nasischijf", 2.80],
+      ["Mexicano", 3.40, ["pittig"]],
+      ["Pikanto", 3.20, ["pittig"]],
+      ["Viandel", 3.10],
+      ["Berenhap", 5.90],
+      ["Kipcorn", 3.10],
+      ["Sitostick", 3.10],
+      ["Ribster", 3.20],
+      ["Gehaktstaaf", 3.00],
+      ["Eierbal", 3.10],
+      ["Bapao", 3.40],
+      ["Loempia", 3.60],
+      ["Shoarmarol", 3.40],
+      ["Braadworst", 3.60],
+      ["Kipnuggets (6 st)", 4.20],
+      ["Kipfingers (5 st)", 4.60],
+      ["Gehaktbal", 3.90],
+    ],
+  },
+  {
+    groep: "Broodjes & burgers",
+    note: "met een broodje eromheen",
+    items: [
+      ["Broodje frikandel", 3.60],
+      ["Broodje kroket", 3.60],
+      ["Broodje kaassoufflé", 3.50, ["vega"]],
+      ["Broodje bal", 4.80],
+      ["Broodje hamburger", 4.50],
+      ["Broodje cheeseburger", 5.00],
+      ["Dubbele bacon cheeseburger", 7.50],
+      ["Kipburger", 5.20],
+      ["Broodje shoarma", 6.50],
+      ["Broodje kipsaté", 6.90],
+      ["Broodje gezond", 4.20, ["vega"]],
+    ],
+  },
+  {
+    groep: "Borrelhapjes",
+    note: "voor op tafel",
+    items: [
+      ["Bitterballen (10 st)", 6.50, ["delen"]],
+      ["Bitterballen (20 st)", 12.00, ["delen"]],
+      ["Bittergarnituur (16 st)", 11.50, ["delen"]],
+      ["Mini frikandellen (10 st)", 6.00, ["delen"]],
+      ["Mini loempia's (10 st)", 6.50, ["delen"]],
+      ["Mini kaassoufflés (10 st)", 6.50, ["delen", "vega"]],
+      ["Kaasstengels (8 st)", 6.00, ["delen", "vega"]],
+      ["Jalapeño poppers (8 st)", 6.90, ["delen", "pittig", "vega"]],
+      ["Vlammetjes (10 st)", 6.50, ["delen", "pittig"]],
+      ["Uienringen (10 st)", 5.50, ["delen", "vega"]],
+      ["Nacho's met kaas", 7.50, ["delen", "vega"]],
+      ["Borrelplank XL (48 st)", 24.50, ["delen"]],
+    ],
+  },
+  {
+    groep: "Vega & vegan",
+    note: "zonder vlees",
+    items: [
+      ["Groentekroket", 3.10, ["vega"]],
+      ["Vega frikandel", 3.00, ["vega"]],
+      ["Vegan nuggets (6 st)", 4.60, ["vega"]],
+      ["Vega burger", 5.40, ["vega"]],
+      ["Falafel (5 st)", 4.60, ["vega"]],
+      ["Vega bitterballen (10 st)", 6.90, ["delen", "vega"]],
+    ],
+  },
+  {
+    groep: "Drinken",
+    note: "erbij of erna",
+    items: [
+      ["Cola", 2.40],
+      ["Cola zero", 2.40],
+      ["Fanta", 2.40],
+      ["Sprite", 2.40],
+      ["Ice tea", 2.40],
+      ["Ice tea green", 2.40],
+      ["Appelsap", 2.40],
+      ["Spa blauw", 2.20],
+      ["Spa rood", 2.40],
+      ["Chocomel", 2.60],
+      ["Fristi", 2.60],
+      ["Koffie", 2.50],
+      ["Bier (flesje)", 3.20],
+      ["Alcoholvrij bier", 3.00],
+      ["Radler", 3.20],
+      ["Huiswijn (glas)", 4.00],
+    ],
+  },
+];
+
+/* ============================================================
+   2. DE BORREL — wanneer gaat het alarm af?
+   ============================================================ */
+const TIJDZONE     = "Europe/Amsterdam";
+const BORREL_DAG   = 5;   // 0 = zondag … 5 = vrijdag
+const BORREL_UUR   = 17;  // de borrel begint om 17:00
+const UREN_VOORAF  = 3;   // het alarm gaat 3 uur eerder af → 14:00
+
+/* ============================================================
+   3. Gereedschap
+   ============================================================ */
+const $ = (id) => document.getElementById(id);
+const euro = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" });
+const datumTekst = new Intl.DateTimeFormat("nl-NL", {
+  weekday: "long", day: "numeric", month: "long", timeZone: TIJDZONE,
+});
+
+/* Formatters zijn duur om te maken; één keer is genoeg. */
+const ZONE_FORMAT = new Intl.DateTimeFormat("en-US", {
+  timeZone: TIJDZONE, hour12: false,
+  year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", second: "2-digit",
+});
+const DAG_FORMAT = new Intl.DateTimeFormat("en-CA", {
+  timeZone: TIJDZONE, hour12: false,
+  year: "numeric", month: "2-digit", day: "2-digit", weekday: "short",
+});
+
+/* Verschil tussen UTC en de klok in Amsterdam op een bepaald moment. */
+function zoneVerschil(datum) {
+  const d = ZONE_FORMAT.formatToParts(datum)
+    .reduce((acc, p) => (acc[p.type] = p.value, acc), {});
+  const alsUtc = Date.UTC(+d.year, +d.month - 1, +d.day, +d.hour % 24, +d.minute, +d.second);
+  return alsUtc - datum.getTime();
+}
+
+/* Een tijd van de Amsterdamse klok omrekenen naar een echt tijdstip.
+   Twee rondes vangen de zomertijd-sprong op. */
+function klokNaarTijdstip(jaar, maand, dag, uur, minuut) {
+  let ts = Date.UTC(jaar, maand - 1, dag, uur, minuut, 0);
+  for (let i = 0; i < 3; i++) {
+    ts = Date.UTC(jaar, maand - 1, dag, uur, minuut, 0) - zoneVerschil(new Date(ts));
+  }
+  return ts;
+}
+
+/* Datumonderdelen van "nu" volgens de klok in Amsterdam. */
+function klokNu(nu) {
+  const d = DAG_FORMAT.formatToParts(nu)
+    .reduce((acc, p) => (acc[p.type] = p.value, acc), {});
+  const dagen = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  return { jaar: +d.year, maand: +d.month, dag: +d.day, weekdag: dagen[d.weekday] };
+}
+
+/* De eerstvolgende borrelvrijdag met al z'n momenten.
+   De uitkomst verandert pas na middernacht, dus we onthouden hem. */
+let vrijdagOnthouden = null;
+function borrelVrijdag(nu = new Date()) {
+  if (vrijdagOnthouden && nu.getTime() <= vrijdagOnthouden.einde && nu.getTime() >= vrijdagOnthouden.vanaf) {
+    return vrijdagOnthouden;
+  }
+  const k = klokNu(nu);
+  let stap = (BORREL_DAG - k.weekdag + 7) % 7;
+  for (let poging = 0; poging < 2; poging++) {
+    const kal = new Date(Date.UTC(k.jaar, k.maand - 1, k.dag + stap));
+    const j = kal.getUTCFullYear(), m = kal.getUTCMonth() + 1, d = kal.getUTCDate();
+    const deadline = klokNaarTijdstip(j, m, d, BORREL_UUR - UREN_VOORAF, 0);
+    const borrel   = klokNaarTijdstip(j, m, d, BORREL_UUR, 0);
+    const einde    = klokNaarTijdstip(j, m, d, 23, 59);
+    if (nu.getTime() <= einde) {
+      const week = `${j}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      vrijdagOnthouden = { week, deadline, borrel, einde, vanaf: nu.getTime(), datum: new Date(borrel) };
+      return vrijdagOnthouden;
+    }
+    stap += 7;
+  }
+}
+
+/* ============================================================
+   4. Waar de bestellingen blijven
+   Gedeeld (iedereen op één link) als de pagina dat mag,
+   anders lokaal in deze browser.
+   ============================================================ */
+const LOKALE_SLEUTEL = "automatiek-bestellingen";
+const opslag = { modus: "lokaal", cap: null, alleenLezen: false, staat: { versie: 1, bestellingen: [] } };
+
+function leesIngebakken() {
+  try {
+    const rauw = $("borrel-state").textContent.trim();
+    const s = JSON.parse(rauw);
+    if (s && Array.isArray(s.bestellingen)) return s;
+  } catch (e) { /* leeg beginnen */ }
+  return { versie: 1, bestellingen: [] };
+}
+
+async function opslagStarten() {
+  let cap = null;
+  try {
+    if (window.claude && typeof window.claude.use === "function") cap = await window.claude.use("artifact");
+  } catch (e) { cap = null; }
+
+  if (cap) {
+    opslag.modus = "gedeeld";
+    opslag.cap = cap;
+    opslag.staat = leesIngebakken();
+    $("modus").textContent = "Gedeelde lijst — iedereen op deze link ziet dezelfde bestelling.";
+  } else {
+    opslag.modus = "lokaal";
+    let lokaal = null;
+    try { lokaal = JSON.parse(localStorage.getItem(LOKALE_SLEUTEL) || "null"); } catch (e) { lokaal = null; }
+    opslag.staat = (lokaal && Array.isArray(lokaal.bestellingen)) ? lokaal : leesIngebakken();
+    $("modus").textContent = "Deze lijst staat in jouw browser.";
+  }
+}
+
+function bakStaatIn(html, staat) {
+  const json = JSON.stringify(staat).replace(/</g, "\\u003c");
+  const patroon = /(<script[^>]*id="borrel-state"[^>]*>)[\s\S]*?(<\/script>)/;
+  if (!patroon.test(html)) throw new Error("bestellijst niet gevonden in de pagina");
+  return html.replace(patroon, (heel, voor, na) => voor + json + na);
+}
+
+async function bewaren(staat) {
+  opslag.staat = staat;
+  tekenLijst();
+  if (opslag.modus === "gedeeld") {
+    try {
+      await opslag.cap.publish(bakStaatIn(SCHOON_HTML, staat));
+    } catch (fout) {
+      const code = String((fout && (fout.code || fout.name || fout.message)) || fout);
+      if (code.includes("conflict")) {
+        piep("Iemand was je net voor — de lijst wordt bijgewerkt.");
+      } else if (code.includes("not_writer") || code.includes("not_granted")) {
+        opslag.alleenLezen = true;
+        piep("Je kunt hier alleen meekijken, niet bestellen.");
+      } else {
+        piep("Opslaan lukte niet: " + code);
+      }
+      return false;
+    }
+  } else {
+    try { localStorage.setItem(LOKALE_SLEUTEL, JSON.stringify(staat)); }
+    catch (e) { piep("Deze browser wil niets bewaren — de lijst verdwijnt bij het sluiten."); }
+  }
+  return true;
+}
+
+/* ============================================================
+   5. De menukaart uitpakken
+   ============================================================ */
+const ALLES = [];
+MENUKAART.forEach((groep) => {
+  groep.items.forEach(([naam, prijs, merkjes]) => {
+    const nr = String(ALLES.length + 1).padStart(2, "0");
+    ALLES.push({ nr, naam, prijs, merkjes: merkjes || [], groep: groep.groep });
+  });
+});
+const OP_NUMMER = Object.fromEntries(ALLES.map((i) => [i.nr, i]));
+
+/* ============================================================
+   6. Jouw mandje
+   ============================================================ */
+let mand = {};
+let filter = "alles";
+let zoekterm = "";
+let forceerOpen = false;
+let bestellenOpen = true;
+
+try {
+  const bewaard = JSON.parse(sessionStorage.getItem("automatiek-mand") || "null");
+  if (bewaard && typeof bewaard === "object") mand = bewaard;
+} catch (e) { mand = {}; }
+
+function mandBewaren() {
+  try { sessionStorage.setItem("automatiek-mand", JSON.stringify(mand)); } catch (e) { /* geeft niet */ }
+}
+function mandTotaal(m = mand) {
+  return Object.entries(m).reduce((som, [nr, n]) => som + (OP_NUMMER[nr] ? OP_NUMMER[nr].prijs * n : 0), 0);
+}
+function mandStuks(m = mand) {
+  return Object.values(m).reduce((a, b) => a + b, 0);
+}
+function zet(nr, verschil) {
+  const nieuw = (mand[nr] || 0) + verschil;
+  if (nieuw <= 0) delete mand[nr]; else mand[nr] = nieuw;
+  mandBewaren();
+  tekenMuur();
+  tekenBon();
+}
+
+/* ============================================================
+   7. Tekenen
+   ============================================================ */
+function tekenChips() {
+  const groepen = ["alles", ...MENUKAART.map((g) => g.groep)];
+  $("chips").innerHTML = groepen.map((g) =>
+    `<button class="chip" type="button" data-groep="${g}" aria-pressed="${g === filter}">${g === "alles" ? "Alles" : g}</button>`
+  ).join("");
+}
+
+function tekenMuur() {
+  const zt = zoekterm.trim().toLowerCase();
+  const zichtbaar = ALLES.filter((i) =>
+    (filter === "alles" || i.groep === filter) &&
+    (zt === "" || i.naam.toLowerCase().includes(zt) || i.nr === zt)
+  );
+  $("menuTeller").textContent = `${zichtbaar.length} van ${ALLES.length} artikelen`;
+
+  if (!zichtbaar.length) {
+    $("muur").innerHTML = `<p class="leeg">Niets gevonden voor "${zt}". Probeer eens "kroket".</p>`;
+    return;
+  }
+  const perGroep = new Map();
+  zichtbaar.forEach((i) => {
+    if (!perGroep.has(i.groep)) perGroep.set(i.groep, []);
+    perGroep.get(i.groep).push(i);
+  });
+
+  $("muur").innerHTML = [...perGroep].map(([naam, items]) => {
+    const note = (MENUKAART.find((g) => g.groep === naam) || {}).note || "";
+    return `<section class="groep">
+      <div class="groep__kop">
+        <h2 class="groep__naam">${naam}</h2>
+        <span class="groep__note">${note}</span>
+      </div>
+      <div class="muur">${items.map(vakje).join("")}</div>
+    </section>`;
+  }).join("");
+}
+
+function vakje(i) {
+  const aantal = mand[i.nr] || 0;
+  const merkjes = i.merkjes.map((m) =>
+    `<span class="merkje merkje--${m}">${m}</span>`).join("");
+  return `<button class="vakje" type="button" data-nr="${i.nr}" data-aantal="${aantal}"
+      aria-label="${i.naam}, ${euro.format(i.prijs)}${aantal ? `, ${aantal} in je bonnetje` : ""}">
+    <span class="vakje__teller">${aantal}</span>
+    <span class="vakje__nr">nr. ${i.nr}</span>
+    <span class="vakje__naam">${i.naam}</span>
+    <span class="vakje__onder">
+      <span class="vakje__prijs">${euro.format(i.prijs)}</span>
+      <span class="vakje__badges">${merkjes}</span>
+    </span>
+  </button>`;
+}
+
+function tekenBon() {
+  const regels = Object.entries(mand)
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([nr, n]) => {
+      const i = OP_NUMMER[nr];
+      return `<div class="regel">
+        <span class="stapel">
+          <button class="stap" type="button" data-min="${nr}" aria-label="Eén ${i.naam} minder">−</button>
+          <span class="regel__aantal">${n}</span>
+          <button class="stap" type="button" data-plus="${nr}" aria-label="Eén ${i.naam} meer">+</button>
+        </span>
+        <span class="regel__naam">${i.naam}</span>
+        <span class="regel__prijs">${euro.format(i.prijs * n)}</span>
+      </div>`;
+    });
+
+  $("bonRegels").innerHTML = regels.length
+    ? regels.join("")
+    : `<p class="leeg">Je bonnetje is nog leeg.</p>`;
+  $("bonTotaal").textContent = euro.format(mandTotaal());
+
+  const stuks = mandStuks();
+  const magBestellen = stuks > 0 && (bestellenOpen || forceerOpen) && !opslag.alleenLezen;
+  $("zetErop").disabled = !magBestellen;
+
+  let hint = "Klik op een vakje om iets toe te voegen.";
+  let klasse = "hint";
+  if (opslag.alleenLezen) {
+    hint = "Je kunt hier alleen meekijken.";
+  } else if (!bestellenOpen && !forceerOpen) {
+    hint = `De bestelling van vrijdag 14:00 is al doorgebeld. <button class="kaart__weg" type="button" id="tochToch">Toch nog toevoegen</button>`;
+    klasse = "hint hint--waarschuwing";
+  } else if (stuks > 0) {
+    hint = `${stuks} ${stuks === 1 ? "stuk" : "stuks"} — vul je naam in en zet 'm op de lijst.`;
+  }
+  $("bonHint").className = klasse;
+  $("bonHint").innerHTML = hint;
+  const tochToch = $("tochToch");
+  if (tochToch) tochToch.onclick = () => { forceerOpen = true; tekenBon(); };
+
+  const balk = $("mobibalk");
+  balk.classList.toggle("aan", stuks > 0);
+  document.body.classList.toggle("heeft-balk", stuks > 0);
+  $("mobiTekst").textContent = `${stuks} ${stuks === 1 ? "stuk" : "stuks"} · ${euro.format(mandTotaal())}`;
+}
+
+function tekenLijst() {
+  const v = borrelVrijdag();
+  const bestellingen = (opslag.staat.bestellingen || []).filter((b) => b.week === v.week);
+
+  const grootTotaal = bestellingen.reduce((som, b) => som + mandTotaal(b.items), 0);
+  const stuks = bestellingen.reduce((som, b) => som + mandStuks(b.items), 0);
+  $("lijstMeta").textContent = bestellingen.length
+    ? `${bestellingen.length} ${bestellingen.length === 1 ? "persoon" : "personen"} · ${stuks} stuks · ${euro.format(grootTotaal)}`
+    : "nog niemand";
+
+  $("mensen").innerHTML = bestellingen.length
+    ? bestellingen.map((b) => {
+        const regels = Object.entries(b.items)
+          .sort((a, x) => a[0].localeCompare(x[0]))
+          .map(([nr, n]) => {
+            const i = OP_NUMMER[nr];
+            return `<li><span>${n}×</span> ${i ? i.naam : "onbekend artikel " + nr}</li>`;
+          }).join("");
+        return `<article class="kaart">
+          <div class="kaart__kop">
+            <span class="kaart__naam">${ontsnap(b.naam)}</span>
+            <span class="kaart__prijs">${euro.format(mandTotaal(b.items))}</span>
+          </div>
+          <ul>${regels}</ul>
+          ${b.opmerking ? `<p class="kaart__note">“${ontsnap(b.opmerking)}”</p>` : ""}
+          <button class="kaart__weg" type="button" data-weg="${b.id}">Haal deze bestelling weg</button>
+        </article>`;
+      }).join("")
+    : `<p class="leeg">Nog niemand heeft honger. Wees de eerste.</p>`;
+
+  $("doorbel").textContent = doorbelBriefje(bestellingen, v);
+}
+
+function ontsnap(tekst) {
+  return String(tekst).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function doorbelBriefje(bestellingen, v) {
+  const kop = "BESTELLING SNACKBAR — " + datumTekst.format(v.datum);
+  if (!bestellingen.length) return kop + "\n\nNog niets besteld.";
+
+  const bij_elkaar = {};
+  bestellingen.forEach((b) => {
+    Object.entries(b.items).forEach(([nr, n]) => { bij_elkaar[nr] = (bij_elkaar[nr] || 0) + n; });
+  });
+
+  const regels = Object.entries(bij_elkaar)
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([nr, n]) => {
+      const i = OP_NUMMER[nr] || { naam: "onbekend " + nr, prijs: 0 };
+      const links = `${String(n).padStart(3, " ")}×  nr.${nr}  ${i.naam}`;
+      return links.padEnd(46, " ") + euro.format(i.prijs * n).padStart(10, " ");
+    });
+
+  const totaal = bestellingen.reduce((som, b) => som + mandTotaal(b.items), 0);
+  const stuks = Object.values(bij_elkaar).reduce((a, b) => a + b, 0);
+  const notities = bestellingen.filter((b) => b.opmerking)
+    .map((b) => `  · ${b.naam}: ${b.opmerking}`);
+
+  return [
+    kop,
+    "Doorbellen om 14:00 · borrel om 17:00",
+    "=".repeat(56),
+    ...regels,
+    "-".repeat(56),
+    `${String(stuks).padStart(3, " ")} stuks`.padEnd(46, " ") + euro.format(totaal).padStart(10, " "),
+    "",
+    `Voor: ${bestellingen.map((b) => b.naam).join(", ")}`,
+    notities.length ? "\nOpmerkingen:\n" + notities.join("\n") : "",
+  ].join("\n").trimEnd();
+}
+
+/* ============================================================
+   8. De klok en het alarm
+   ============================================================ */
+let geluidAan = false;
+let audioCtx = null;
+let vorigeFase = null;
+let vorigeWeek = null;
+let vorigeOpen = null;
+let alarmTot = 0;
+
+function audioKlaar() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  } catch (e) { return null; }
+}
+
+function sirene(seconden) {
+  const c = audioKlaar();
+  if (!c) return;
+  const start = c.currentTime + 0.05;
+  const stoten = Math.round(seconden * 2);
+  for (let i = 0; i < stoten; i++) {
+    const t = start + i * 0.5;
+    const osc = c.createOscillator();
+    const vol = c.createGain();
+    osc.type = "square";
+    osc.frequency.setValueAtTime(i % 2 ? 660 : 880, t);
+    vol.gain.setValueAtTime(0.0001, t);
+    vol.gain.exponentialRampToValueAtTime(0.16, t + 0.03);
+    vol.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
+    osc.connect(vol).connect(c.destination);
+    osc.start(t);
+    osc.stop(t + 0.45);
+  }
+}
+
+function alarmAf() {
+  alarmTot = Date.now() + 45000;
+  $("klok").classList.add("alarm");
+  if (geluidAan) sirene(4);
+  piep("Bestellen maar! Het is 14:00 — de lijst gaat naar de snackbar.");
+}
+
+function tik() {
+  const nu = Date.now();
+  const v = borrelVrijdag(new Date(nu));
+
+  if (v.week !== vorigeWeek) {
+    vorigeWeek = v.week;
+    tekenLijst();
+  }
+
+  let fase, doel;
+  if (nu < v.deadline)      { fase = "aftellen"; doel = v.deadline; }
+  else if (nu < v.borrel)   { fase = "besteld";  doel = v.borrel; }
+  else                      { fase = "borrel";   doel = v.einde; }
+
+  if (vorigeFase === "aftellen" && fase === "besteld") alarmAf();
+  vorigeFase = fase;
+
+  const klok = $("klok");
+  klok.dataset.fase = fase;
+  if (alarmTot && nu > alarmTot) { alarmTot = 0; klok.classList.remove("alarm"); }
+
+  const rest = Math.max(0, doel - nu);
+  const sec = Math.floor(rest / 1000);
+  $("cDagen").textContent = Math.floor(sec / 86400);
+  $("cUren").textContent = String(Math.floor(sec / 3600) % 24).padStart(2, "0");
+  $("cMin").textContent = String(Math.floor(sec / 60) % 60).padStart(2, "0");
+  $("cSec").textContent = String(sec % 60).padStart(2, "0");
+
+  const dag = datumTekst.format(v.datum);
+  if (fase === "aftellen") {
+    $("klokLabel").textContent = "Bestellen kan nog";
+    $("klokTitel").textContent = `Tot ${dag}, 14:00 uur`;
+    $("klokUitleg").textContent = "Drie uur voor de borrel gaat het alarm af. Wat er dan op de lijst staat, wordt doorgebeld naar de snackbar.";
+  } else if (fase === "besteld") {
+    $("klokLabel").textContent = "Doorgebeld — borrel begint over";
+    $("klokTitel").textContent = "Bellen maar! 🍟";
+    $("klokUitleg").textContent = `De bestelling van ${dag} is de deur uit. Om 17:00 staat alles op tafel.`;
+  } else {
+    $("klokLabel").textContent = "De borrel loopt nog";
+    $("klokTitel").textContent = "Proost! 🍻";
+    $("klokUitleg").textContent = "Smakelijk. Volgende week vrijdag hangt de lijst er weer.";
+  }
+
+  const open = fase === "aftellen";
+  if (open !== vorigeOpen) {
+    vorigeOpen = open;
+    bestellenOpen = open;
+    tekenBon();
+  }
+}
+
+/* ============================================================
+   9. Klikken en typen
+   ============================================================ */
+let toastTimer = null;
+function piep(tekst) {
+  const t = $("toast");
+  t.textContent = tekst;
+  t.classList.add("aan");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("aan"), 3200);
+}
+
+async function opDeLijst() {
+  const naam = $("naam").value.trim();
+  if (!naam) { $("naam").focus(); piep("Vul even je naam in, anders weet niemand van wie het is."); return; }
+  if (!mandStuks()) return;
+
+  const v = borrelVrijdag();
+  const opmerking = $("opmerking").value.trim();
+  const lijst = [...(opslag.staat.bestellingen || [])];
+  const bestaand = lijst.findIndex(
+    (b) => b.week === v.week && b.naam.toLowerCase() === naam.toLowerCase()
+  );
+
+  if (bestaand > -1) {
+    const samen = { ...lijst[bestaand].items };
+    Object.entries(mand).forEach(([nr, n]) => { samen[nr] = (samen[nr] || 0) + n; });
+    lijst[bestaand] = {
+      ...lijst[bestaand],
+      items: samen,
+      opmerking: opmerking || lijst[bestaand].opmerking,
+      tijd: Date.now(),
+    };
+  } else {
+    lijst.push({
+      id: (crypto.randomUUID && crypto.randomUUID()) || `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+      naam, week: v.week, tijd: Date.now(), items: { ...mand }, opmerking,
+    });
+  }
+
+  $("zetErop").disabled = true;
+  try { localStorage.setItem("automatiek-naam", naam); } catch (e) { /* geeft niet */ }
+
+  const gelukt = await bewaren({ versie: 1, bestellingen: lijst });
+  if (gelukt) {
+    mand = {};
+    mandBewaren();
+    $("opmerking").value = "";
+    tekenMuur();
+    piep(`Genoteerd, ${naam}. ${bestaand > -1 ? "Bij je eerdere bestelling gezet." : "Smakelijk straks!"}`);
+  }
+  tekenBon();
+}
+
+async function haalWeg(id) {
+  const b = (opslag.staat.bestellingen || []).find((x) => x.id === id);
+  if (!b) return;
+  if (!confirm(`De bestelling van ${b.naam} van de lijst halen?`)) return;
+  await bewaren({ versie: 1, bestellingen: opslag.staat.bestellingen.filter((x) => x.id !== id) });
+}
+
+$("muur").addEventListener("click", (e) => {
+  const knop = e.target.closest(".vakje");
+  if (knop) zet(knop.dataset.nr, 1);
+});
+$("bonRegels").addEventListener("click", (e) => {
+  const plus = e.target.closest("[data-plus]");
+  const min = e.target.closest("[data-min]");
+  if (plus) zet(plus.dataset.plus, 1);
+  if (min) zet(min.dataset.min, -1);
+});
+$("chips").addEventListener("click", (e) => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  filter = chip.dataset.groep;
+  tekenChips();
+  tekenMuur();
+});
+$("mensen").addEventListener("click", (e) => {
+  const weg = e.target.closest("[data-weg]");
+  if (weg) haalWeg(weg.dataset.weg);
+});
+$("zoek").addEventListener("input", (e) => { zoekterm = e.target.value; tekenMuur(); });
+$("zetErop").addEventListener("click", opDeLijst);
+$("mobiKnop").addEventListener("click", () => {
+  $("bon").scrollIntoView({ behavior: "smooth", block: "start" });
+  $("naam").focus({ preventScroll: true });
+});
+$("testKnop").addEventListener("click", () => {
+  geluidAan = true;
+  zetAlarmKnop();
+  sirene(2);
+  piep("Zo klinkt het straks om 14:00.");
+});
+$("alarmKnop").addEventListener("click", () => {
+  geluidAan = !geluidAan;
+  if (geluidAan) { audioKlaar(); sirene(1); }
+  try { localStorage.setItem("automatiek-geluid", geluidAan ? "1" : "0"); } catch (e) { /* geeft niet */ }
+  zetAlarmKnop();
+});
+function zetAlarmKnop() {
+  $("alarmKnop").setAttribute("aria-pressed", String(geluidAan));
+  $("alarmTekst").textContent = geluidAan ? "Alarmgeluid aan" : "Alarmgeluid uit";
+}
+$("kopieer").addEventListener("click", async () => {
+  const tekst = $("doorbel").textContent;
+  try {
+    await navigator.clipboard.writeText(tekst);
+    piep("Briefje gekopieerd — plak het in de app of lees het voor.");
+  } catch (e) {
+    const bereik = document.createRange();
+    bereik.selectNodeContents($("doorbel"));
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(bereik);
+    piep("Kopiëren mag hier niet — de tekst staat vast geselecteerd.");
+  }
+});
+
+/* ============================================================
+   10. Starten
+   ============================================================ */
+(async function start() {
+  await opslagStarten();
+  try {
+    const naam = localStorage.getItem("automatiek-naam");
+    if (naam) $("naam").value = naam;
+    geluidAan = localStorage.getItem("automatiek-geluid") === "1";
+  } catch (e) { /* geeft niet */ }
+  zetAlarmKnop();
+  tekenChips();
+  tekenMuur();
+  tekenBon();
+  tekenLijst();
+  tik();
+  setInterval(tik, 250);
+})();
+</script>
+<!-- ARTIFACT:END -->
+</body>
+</html>
