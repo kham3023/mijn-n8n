@@ -16,7 +16,7 @@ Each of the above uses a free instance type by default.
 
 ## Bonus: de vrijdagmiddagborrel
 
-In [`snackbar/`](snackbar/) staat **De Vrijdagmiddag Automatiek** — een losse
+In [`snackbar/`](snackbar/) staat **Snacky** — een losse
 bestelsite voor friet en snacks, met een klok die afgaat op vrijdag om 14:00,
 drie uur voor de borrel. Eén HTML-bestand, geen build, staat helemaal los van
 n8n. Zie [`snackbar/README.md`](snackbar/README.md).

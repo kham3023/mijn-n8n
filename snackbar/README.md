@@ -1,11 +1,11 @@
-# De Vrijdagmiddag Automatiek
+# Snacky
 
-Een bestelsite voor friet en snacks voor de vrijdagmiddagborrel. Iedereen klikt
-z'n snacks aan, de site telt alles bij elkaar op tot één briefje dat je kunt
-voorlezen aan de telefoon — en er staat een klok op die afgaat op **vrijdag om
-14:00**, drie uur voor de borrel van 17:00.
+**Snacky** is een bestelsite voor friet en snacks voor de vrijdagmiddagborrel.
+Iedereen klikt z'n snacks aan, de site telt alles bij elkaar op tot één briefje
+dat je kunt voorlezen aan de telefoon — en er staat een klok op die afgaat op
+**vrijdag om 14:00**, drie uur voor de borrel van 17:00.
 
-![De site in het licht](../docs/automatiek-licht.png)
+![De site in het licht](../docs/snacky-licht.png)
 
 ## Openen
 
@@ -26,7 +26,7 @@ rond de zomer-/wintertijdomschakeling. Daarna doorloopt hij drie standen:
 | 17:00 – middernacht | "Proost!" |
 | daarna | De klok springt naar de vrijdag erna en de lijst begint leeg. |
 
-![Het alarm om 14:00](../docs/automatiek-alarm.png)
+![Het alarm om 14:00](../docs/snacky-alarm.png)
 
 Het alarmgeluid staat standaard uit, want browsers laten geen geluid toe voordat
 iemand geklikt heeft. Zet het aan met de knop rechtsboven; de keuze wordt

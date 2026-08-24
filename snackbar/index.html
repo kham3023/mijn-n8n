@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- ARTIFACT:BEGIN -->
-<title>De Vrijdagmiddag Automatiek</title>
+<title>Snacky</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap">
 <style>
 /* ============================================================
-   De Vrijdagmiddag Automatiek — stijl
+   Snacky — stijl
    Emaille & chroom: petrolgroen bord, mosterdgele letters,
    ketchuprood alarm, tegelwitte muur.
    ============================================================ */
@@ -124,8 +124,8 @@ button{font:inherit;color:inherit}
   font-family:var(--display);
   font-variation-settings:"wdth" 122;
   font-weight:900;
-  font-size:clamp(1.5rem,4.2vw,2.35rem);
-  letter-spacing:.01em;
+  font-size:clamp(1.9rem,5vw,3rem);
+  letter-spacing:.005em;
   line-height:1;
   text-transform:uppercase;
   color:var(--accent-bright);
@@ -334,8 +334,8 @@ button{font:inherit;color:inherit}
 <header class="kop">
   <div class="wrap kop__in">
     <div class="merk">
-      <span class="merk__naam">De Vrijdagmiddag Automatiek</span>
-      <span class="merk__sub">Friet &amp; snacks · borrel 17:00</span>
+      <span class="merk__naam">Snacky</span>
+      <span class="merk__sub">Friet &amp; snacks voor de vrijdagmiddagborrel</span>
     </div>
     <div class="kop__acties">
       <button class="knopje" id="alarmKnop" aria-pressed="false" title="Zet het geluid van het deadline-alarm aan">
@@ -660,7 +660,7 @@ function borrelVrijdag(nu = new Date()) {
    Gedeeld (iedereen op één link) als de pagina dat mag,
    anders lokaal in deze browser.
    ============================================================ */
-const LOKALE_SLEUTEL = "automatiek-bestellingen";
+const LOKALE_SLEUTEL = "snacky-bestellingen";
 const opslag = { modus: "lokaal", cap: null, alleenLezen: false, staat: { versie: 1, bestellingen: [] } };
 
 function leesIngebakken() {
@@ -746,12 +746,12 @@ let forceerOpen = false;
 let bestellenOpen = true;
 
 try {
-  const bewaard = JSON.parse(sessionStorage.getItem("automatiek-mand") || "null");
+  const bewaard = JSON.parse(sessionStorage.getItem("snacky-mand") || "null");
   if (bewaard && typeof bewaard === "object") mand = bewaard;
 } catch (e) { mand = {}; }
 
 function mandBewaren() {
-  try { sessionStorage.setItem("automatiek-mand", JSON.stringify(mand)); } catch (e) { /* geeft niet */ }
+  try { sessionStorage.setItem("snacky-mand", JSON.stringify(mand)); } catch (e) { /* geeft niet */ }
 }
 function mandTotaal(m = mand) {
   return Object.entries(m).reduce((som, [nr, n]) => som + (OP_NUMMER[nr] ? OP_NUMMER[nr].prijs * n : 0), 0);
@@ -1078,7 +1078,7 @@ async function opDeLijst() {
   }
 
   $("zetErop").disabled = true;
-  try { localStorage.setItem("automatiek-naam", naam); } catch (e) { /* geeft niet */ }
+  try { localStorage.setItem("snacky-naam", naam); } catch (e) { /* geeft niet */ }
 
   const gelukt = await bewaren({ versie: 1, bestellingen: lijst });
   if (gelukt) {
@@ -1134,7 +1134,7 @@ $("testKnop").addEventListener("click", () => {
 $("alarmKnop").addEventListener("click", () => {
   geluidAan = !geluidAan;
   if (geluidAan) { audioKlaar(); sirene(1); }
-  try { localStorage.setItem("automatiek-geluid", geluidAan ? "1" : "0"); } catch (e) { /* geeft niet */ }
+  try { localStorage.setItem("snacky-geluid", geluidAan ? "1" : "0"); } catch (e) { /* geeft niet */ }
   zetAlarmKnop();
 });
 function zetAlarmKnop() {
@@ -1162,9 +1162,9 @@ $("kopieer").addEventListener("click", async () => {
 (async function start() {
   await opslagStarten();
   try {
-    const naam = localStorage.getItem("automatiek-naam");
+    const naam = localStorage.getItem("snacky-naam");
     if (naam) $("naam").value = naam;
-    geluidAan = localStorage.getItem("automatiek-geluid") === "1";
+    geluidAan = localStorage.getItem("snacky-geluid") === "1";
   } catch (e) { /* geeft niet */ }
   zetAlarmKnop();
   tekenChips();
