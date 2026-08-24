@@ -26,6 +26,8 @@ rond de zomer-/wintertijdomschakeling. Daarna doorloopt hij drie standen:
 | 17:00 – middernacht | "Proost!" |
 | daarna | De klok springt naar de vrijdag erna en de lijst begint leeg. |
 
+![Het alarm om 14:00](../docs/automatiek-alarm.png)
+
 Het alarmgeluid staat standaard uit, want browsers laten geen geluid toe voordat
 iemand geklikt heeft. Zet het aan met de knop rechtsboven; de keuze wordt
 onthouden. Na de deadline kun je met "Toch nog toevoegen" alsnog iets bijzetten.
